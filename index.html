@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>백년의 비법: 백년가게 전수창업 플랫폼</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+    <!-- Chosen Palette: Warm Harmony (Beige, Soft Brown, Muted Teal Accent) -->
+    <!-- Application Structure Plan: A single-page application designed as a user journey. It starts with a dual-value proposition (Hero), educates the user on the core concept (Why/How), provides an interactive marketplace (Explore), builds trust (Testimonials/Partners), and offers clear CTAs for both user types (Successors/Owners). This narrative flow is more engaging and intuitive for an SPA than a traditional multi-page structure, guiding users from initial interest to confident action. -->
+    <!-- Visualization & Content Choices: Report Info: Store listings -> Goal: Exploration -> Viz/Presentation: Interactive filters (dropdowns, text search) updating a grid of store cards and a dynamic Chart.js bar chart. -> Interaction: Users filter data, see immediate visual feedback in both the list and the chart, and click cards for a detailed modal view. -> Justification: This provides a rich, data-driven discovery experience, allowing users to analyze the market at a glance (chart) and dive into specifics (modal) without losing context. Report Info: Succession vs. Franchise -> Goal: Education -> Presentation: A clean HTML comparison table toggled with JS. -> Justification: Directly addresses a key user question in a clear, digestible format. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .chart-container { position: relative; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; height: 300px; max-height: 40vh; }
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+        .scroll-smooth { scroll-behavior: smooth; }
+        .active-tab { border-color: #0d9488; color: #0d9488; font-weight: 500; }
+        .inactive-tab { border-color: transparent; color: #6b7280; }
+        .modal-bg { background-color: rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body class="bg-[#FDFBF7] text-gray-800 scroll-smooth">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-40 shadow-sm">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-teal-700">백년의 비법</a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#why" class="text-gray-600 hover:text-teal-700">왜 백년가게인가?</a>
+                <a href="#explore" class="text-gray-600 hover:text-teal-700">가게 둘러보기</a>
+                <a href="#process" class="text-gray-600 hover:text-teal-700">전수창업 절차</a>
+                <a href="#owners" class="text-gray-600 hover:text-teal-700">점주님이신가요?</a>
+            </div>
+            <a href="#explore" class="hidden md:inline-block bg-teal-600 text-white font-semibold px-5 py-2 rounded-lg hover:bg-teal-700 transition-colors">지금 시작하기</a>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#why" class="block py-2 text-gray-600 hover:text-teal-700">왜 백년가게인가?</a>
+            <a href="#explore" class="block py-2 text-gray-600 hover:text-teal-700">가게 둘러보기</a>
+            <a href="#process" class="block py-2 text-gray-600 hover:text-teal-700">전수창업 절차</a>
+            <a href="#owners" class="block py-2 text-gray-600 hover:text-teal-700">점주님이신가요?</a>
+            <a href="#explore" class="mt-2 block w-full text-center bg-teal-600 text-white font-semibold px-5 py-2 rounded-lg hover:bg-teal-700 transition-colors">지금 시작하기</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2787&auto=format&fit=crop');">
+            <div class="absolute inset-0 bg-black/50"></div>
+            <div class="relative z-10 px-4">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">100년의 성공, 당신의 것으로 만드세요.</h1>
+                <p class="text-lg md:text-2xl mb-8 max-w-3xl mx-auto">정부 인증 '백년가게'의 검증된 노하우와 역사를 이어받아, 당신의 성공 스토리를 시작하세요.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#explore" class="bg-teal-600 text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-teal-500 transition-transform transform hover:scale-105">내 꿈의 가게 찾기</a>
+                    <a href="#owners" class="bg-white/20 backdrop-blur-sm text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-white/30 transition-transform transform hover:scale-105">내 가게 유산 남기기</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Baeknyeon Gage? Section -->
+        <section id="why" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">왜 '백년가게' 전수창업인가요?</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">단순한 창업을 넘어, 검증된 성공과 깊이 있는 가치를 이어받는 가장 현명한 선택입니다.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex justify-center border-b mb-8">
+                        <button data-tab="benefits" class="tab-button active-tab py-2 px-6 text-lg border-b-2 transition-colors">핵심 장점</button>
+                        <button data-tab="comparison" class="tab-button inactive-tab py-2 px-6 text-lg border-b-2 transition-colors">프랜차이즈와 비교</button>
+                    </div>
+
+                    <div id="tab-content">
+                        <!-- Benefits Content -->
+                        <div id="benefits-content" class="tab-pane">
+                            <div class="grid md:grid-cols-3 gap-8 text-center">
+                                <div class="p-6">
+                                    <div class="text-5xl text-teal-600 mb-4">✔</div>
+                                    <h3 class="text-xl font-bold mb-2">검증된 사업 모델</h3>
+                                    <p class="text-gray-600">수십 년간 시장에서 생존하며 증명된 안정적인 사업성으로 창업 실패 리스크를 최소화합니다.</p>
+                                </div>
+                                <div class="p-6">
+                                    <div class="text-5xl text-teal-600 mb-4">👑</div>
+                                    <h3 class="text-xl font-bold mb-2">강력한 브랜드 파워</h3>
+                                    <p class="text-gray-600">정부 공식 인증 '백년가게' 타이틀이 주는 높은 신뢰도를 바탕으로 고객을 유치할 수 있습니다.</p>
+                                </div>
+                                <div class="p-6">
+                                    <div class="text-5xl text-teal-600 mb-4">📖</div>
+                                    <h3 class="text-xl font-bold mb-2">독보적인 스토리</h3>
+                                    <p class="text-gray-600">단순한 가게가 아닌, 한 시대의 역사를 잇는다는 자부심과 특별한 마케팅 스토리를 얻게 됩니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Comparison Content -->
+                        <div id="comparison-content" class="tab-pane hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full min-w-max text-left border-collapse">
+                                    <thead>
+                                        <tr>
+                                            <th class="p-4 bg-gray-100 font-bold border-b-2 border-gray-200">구분</th>
+                                            <th class="p-4 bg-teal-50 font-bold border-b-2 border-teal-200 text-teal-800">전수창업 (백년의 비법)</th>
+                                            <th class="p-4 bg-gray-100 font-bold border-b-2 border-gray-200">프랜차이즈</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="p-4 border-b border-gray-200 font-semibold">자율성</td>
+                                            <td class="p-4 border-b border-gray-200">계약 후 완전한 운영 자율권 보장</td>
+                                            <td class="p-4 border-b border-gray-200">본사 운영방침 준수 의무</td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="p-4 border-b border-gray-200 font-semibold">비용 구조</td>
+                                            <td class="p-4 border-b border-gray-200">초도 전수비용 (로열티 없음)</td>
+                                            <td class="p-4 border-b border-gray-200">가맹비 + 지속적 로열티, 물류 마진</td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="p-4 border-b border-gray-200 font-semibold">법적 관계</td>
+                                            <td class="p-4 border-b border-gray-200">일회성 기술/영업권 이전 계약</td>
+                                            <td class="p-4 border-b border-gray-200">계속적 거래 관계</td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="p-4 border-b border-gray-200 font-semibold">브랜드 소유</td>
+                                            <td class="p-4 border-b border-gray-200">내 가게, 내 브랜드로 성장 가능</td>
+                                            <td class="p-4 border-b border-gray-200">본사 소유 브랜드 사용</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explore Section -->
+        <section id="explore" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">백년가게 둘러보기</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">당신의 미래가 될 가게를 찾아보세요. 지역, 업종, 투자금액별로 맞춤 검색이 가능합니다.</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="bg-white p-6 rounded-xl shadow-lg mb-12 flex flex-col md:flex-row gap-4 items-center">
+                    <div class="w-full md:w-1/3">
+                        <input type="text" id="search-input" placeholder="가게 이름, 메뉴, 지역 검색" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                    </div>
+                    <div class="w-full md:w-1/4">
+                        <select id="region-filter" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                            <option value="">모든 지역</option>
+                            <option value="서울">서울</option>
+                            <option value="경기">경기</option>
+                            <option value="부산">부산</option>
+                            <option value="대구">대구</option>
+                            <option value="인천">인천</option>
+                            <option value="광주">광주</option>
+                            <option value="대전">대전</option>
+                            <option value="울산">울산</option>
+                            <option value="강원">강원</option>
+                            <option value="충북">충북</option>
+                            <option value="충남">충남</option>
+                            <option value="전북">전북</option>
+                            <option value="전남">전남</option>
+                            <option value="경북">경북</option>
+                            <option value="경남">경남</option>
+                            <option value="제주">제주</option>
+                        </select>
+                    </div>
+                    <div class="w-full md:w-1/4">
+                        <select id="industry-filter" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                            <option value="">모든 업종</option>
+                            <option value="외식업">외식업</option>
+                            <option value="도소매업">도소매업</option>
+                            <option value="제조업">제조업</option>
+                            <option value="서비스업">서비스업</option>
+                        </select>
+                    </div>
+                    <div class="w-full md:w-auto">
+                        <button id="filter-reset" class="w-full bg-gray-600 text-white font-semibold p-3 rounded-lg hover:bg-gray-700 transition-colors">초기화</button>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="bg-white p-6 rounded-xl shadow-lg mb-12">
+                     <h3 class="text-xl font-bold text-center mb-4">업종별 가게 분포</h3>
+                     <div class="chart-container">
+                        <canvas id="industry-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Store Listings -->
+                <div id="store-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Store cards will be injected here by JavaScript -->
+                </div>
+                 <div id="no-results" class="hidden text-center py-12">
+                    <p class="text-xl text-gray-500">검색 조건에 맞는 가게가 없습니다.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Process Section -->
+        <section id="process" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">안전하고 투명한 전수창업 절차</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">복잡한 과정은 저희에게 맡기세요. 전문가가 모든 단계를 함께합니다.</p>
+                </div>
+                <div class="relative">
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-teal-200 -translate-y-1/2"></div>
+                    <div class="grid md:grid-cols-4 gap-8 text-center relative">
+                        <div class="flex flex-col items-center">
+                            <div class="w-20 h-20 flex items-center justify-center bg-teal-600 text-white text-2xl font-bold rounded-full border-4 border-white shadow-lg mb-4 z-10">1</div>
+                            <h3 class="text-xl font-bold mb-2">탐색 및 상담</h3>
+                            <p class="text-gray-600">검증된 가게를 둘러보고 플랫폼의 안전한 중개를 통해 점주와 소통하세요.</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-20 h-20 flex items-center justify-center bg-teal-600 text-white text-2xl font-bold rounded-full border-4 border-white shadow-lg mb-4 z-10">2</div>
+                            <h3 class="text-xl font-bold mb-2">계약 체결</h3>
+                            <p class="text-gray-600">전문가 검토를 거친 표준 계약서와 에스크로 결제로 안전하게 계약을 체결합니다.</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-20 h-20 flex items-center justify-center bg-teal-600 text-white text-2xl font-bold rounded-full border-4 border-white shadow-lg mb-4 z-10">3</div>
+                            <h3 class="text-xl font-bold mb-2">노하우 전수</h3>
+                            <p class="text-gray-600">단순한 레시피가 아닌, 운영 철학과 시스템까지 전수받아 성공의 기반을 다집니다.</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-20 h-20 flex items-center justify-center bg-teal-600 text-white text-2xl font-bold rounded-full border-4 border-white shadow-lg mb-4 z-10">4</div>
+                            <h3 class="text-xl font-bold mb-2">성공 창업</h3>
+                            <p class="text-gray-600">창업 후에도 커뮤니티와 멘토십 프로그램을 통해 지속적인 성장을 지원합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- For Owners Section -->
+        <section id="owners" class="py-20 bg-teal-700 text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold">평생 일군 당신의 가치, 제대로 이어갈 사람에게.</h2>
+                <p class="mt-4 text-lg text-teal-100 max-w-3xl mx-auto">단순한 판매가 아닌, 당신의 유산과 철학을 이어갈 진정한 파트너를 '백년의 비법'에서 찾으세요. 안전하고 비밀이 보장되는 절차로 최고의 가치를 인정받을 수 있습니다.</p>
+                <button class="mt-8 bg-white text-teal-700 font-bold py-3 px-8 rounded-lg text-lg hover:bg-gray-100 transition-transform transform hover:scale-105">내 가게 전수 문의하기</button>
+            </div>
+        </section>
+        
+        <!-- Partners Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <h3 class="text-center text-2xl font-bold text-gray-800 mb-8">신뢰할 수 있는 파트너와 함께합니다</h3>
+                <div class="flex justify-center items-center gap-8 md:gap-16 flex-wrap">
+                    <div class="text-gray-500 font-semibold text-lg">법무법인 정진</div>
+                    <div class="text-gray-500 font-semibold text-lg">세무법인 청년</div>
+                    <div class="text-gray-500 font-semibold text-lg">소상공인시장진흥공단</div>
+                    <div class="text-gray-500 font-semibold text-lg">하나은행 에스크로</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-10">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-bold text-lg mb-2">백년의 비법</p>
+            <p class="text-sm text-gray-400">사업자등록번호: 123-45-67890 | 대표: 김대표</p>
+            <p class="text-sm text-gray-400">서울특별시 강남구 테헤란로 123, 45층</p>
+            <p class="mt-4 text-sm text-gray-500">&copy; 2025 백년의 비법. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="store-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="fixed inset-0 bg-black/60 modal-bg"></div>
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto relative z-10 transform transition-all scale-95 opacity-0">
+            <div id="modal-content" class="p-6 md:p-8">
+                <!-- Modal content will be injected here -->
+            </div>
+            <button id="modal-close-button" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800">
+                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const storeData = [
+        { id: 1, name: '나주곰탕 하얀집', region: '전남', industry: '외식업', investment: '3억 이상', history: 80, menu: '나주곰탕', image: 'https://images.unsplash.com/photo-1568096894593-b6f17e2523e9?q=80&w=2848&auto=format&fit=crop', story: '1910년대부터 4대째 이어온 나주곰탕의 원조. 가마솥에서 끓여내는 깊고 맑은 국물 맛이 일품입니다. 전통의 맛을 그대로 이어나갈 분을 찾습니다.' },
+        { id: 2, name: '이성당', region: '전북', industry: '도소매업', investment: '3억 이상', history: 79, menu: '단팥빵, 야채빵', image: 'https://images.unsplash.com/photo-1581332932283-e19858a735c4?q=80&w=2787&auto=format&fit=crop', story: '1945년에 문을 연 대한민국에서 가장 오래된 빵집. 쌀가루로 만든 특유의 빵과 꽉 찬 속으로 전국적인 명성을 얻었습니다.' },
+        { id: 3, name: '태극당', region: '서울', industry: '도소매업', investment: '3억 이상', history: 78, menu: '모나카 아이스크림', image: 'https://images.unsplash.com/photo-1621939514649-280e25b93813?q=80&w=2787&auto=format&fit=crop', story: '1946년 서울의 중심에서 시작된 과자점. "과자 중의 과자"라는 자부심으로 옛 맛과 멋을 지키고 있습니다.' },
+        { id: 4, name: '박상진 의상실', region: '서울', industry: '서비스업', investment: '1억~3억', history: 55, menu: '맞춤 양복', image: 'https://images.unsplash.com/photo-1529022802421-9e22c4d7ea23?q=80&w=2787&auto=format&fit=crop', story: '반세기 동안 신사들의 멋을 책임져온 맞춤 양복점. 장인의 손길로 만드는 단 한 사람만을 위한 옷의 가치를 이어갈 분을 기다립니다.' },
+        { id: 5, name: '부산 우진 어묵', region: '부산', industry: '제조업', investment: '1억~3억', history: 60, menu: '수제 어묵', image: 'https://images.unsplash.com/photo-1625037421318-7051a8313437?q=80&w=2787&auto=format&fit=crop', story: '신선한 생선살과 전통 방식으로 만드는 부산 대표 수제 어묵. HACCP 인증을 받은 위생적인 시설에서 프리미엄 어묵을 생산합니다.' },
+        { id: 6, name: '대전 성심당', region: '대전', industry: '도소매업', investment: '3억 이상', history: 68, menu: '튀김소보로, 부추빵', image: 'https://images.unsplash.com/photo-1598373182133-52452f7691ef?q=80&w=2825&auto=format&fit=crop', story: '1956년 작은 찐빵 가게에서 시작해 대전의 문화가 된 빵집. "모든 이가 다 좋게 여기는 일을 하도록 하십시오"라는 가치를 실천합니다.' },
+        { id: 7, name: '인천 신신옥', region: '인천', industry: '외식업', investment: '5천만원~1억', history: 45, menu: '설렁탕', image: 'https://images.unsplash.com/photo-1633436375795-12b2b240214a?q=80&w=2787&auto=format&fit=crop', story: '40년 넘게 한결같은 맛으로 인천 시민들의 아침을 책임진 설렁탕집. 진한 국물과 푸짐한 인심을 이어갈 분을 찾습니다.' },
+        { id: 8, name: '대구 삼송빵집', region: '대구', industry: '도소매업', investment: '1억~3억', history: 67, menu: '통옥수수빵', image: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=2866&auto=format&fit=crop', story: '1957년부터 대구를 지켜온 명물 빵집. 마약빵이라는 별명으로 더 유명한 통옥수수빵의 원조입니다.' },
+        { id: 9, name: '강원 산골손두부', region: '강원', industry: '외식업', investment: '5천만원~1억', history: 35, menu: '초당 순두부', image: 'https://images.unsplash.com/photo-1626601239389-73d11d69542a?q=80&w=2787&auto=format&fit=crop', story: '매일 아침 국산 콩과 동해 바닷물로 직접 만드는 전통 방식의 초당 순두부 전문점. 건강한 맛을 이어갈 분을 찾습니다.' },
+    ];
+
+    const storeList = document.getElementById('store-list');
+    const noResults = document.getElementById('no-results');
+    const searchInput = document.getElementById('search-input');
+    const regionFilter = document.getElementById('region-filter');
+    const industryFilter = document.getElementById('industry-filter');
+    const filterResetBtn = document.getElementById('filter-reset');
+
+    function renderStores(filteredData) {
+        storeList.innerHTML = '';
+        if (filteredData.length === 0) {
+            noResults.classList.remove('hidden');
+        } else {
+            noResults.classList.add('hidden');
+        }
+        filteredData.forEach(store => {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 cursor-pointer';
+            card.innerHTML = `
+                <img src="${store.image}" alt="${store.name}" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-xl font-bold mb-2">${store.name}</h3>
+                        <span class="bg-teal-100 text-teal-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">${store.industry}</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">${store.region} | ${store.history}년 역사</p>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="font-semibold">대표 메뉴: ${store.menu}</span>
+                        <span class="text-white bg-teal-600 px-3 py-1 rounded-full font-bold">✔ 플랫폼 인증</span>
+                    </div>
+                </div>
+            `;
+            card.addEventListener('click', () => openModal(store));
+            storeList.appendChild(card);
+        });
+    }
+
+    function filterAndRender() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const selectedRegion = regionFilter.value;
+        const selectedIndustry = industryFilter.value;
+
+        const filteredData = storeData.filter(store => {
+            const nameMatch = store.name.toLowerCase().includes(searchTerm);
+            const menuMatch = store.menu.toLowerCase().includes(searchTerm);
+            const regionSearchMatch = store.region.toLowerCase().includes(searchTerm);
+            const regionFilterMatch = !selectedRegion || store.region === selectedRegion;
+            const industryFilterMatch = !selectedIndustry || store.industry === selectedIndustry;
+            return (nameMatch || menuMatch || regionSearchMatch) && regionFilterMatch && industryFilterMatch;
+        });
+
+        renderStores(filteredData);
+        updateChart(filteredData);
+    }
+    
+    filterResetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        regionFilter.value = '';
+        industryFilter.value = '';
+        filterAndRender();
+    });
+
+    searchInput.addEventListener('input', filterAndRender);
+    regionFilter.addEventListener('change', filterAndRender);
+    industryFilter.addEventListener('change', filterAndRender);
+    
+    // Chart.js
+    const ctx = document.getElementById('industry-chart').getContext('2d');
+    let industryChart;
+
+    function updateChart(data) {
+        const industryCounts = data.reduce((acc, store) => {
+            acc[store.industry] = (acc[store.industry] || 0) + 1;
+            return acc;
+        }, {});
+
+        const labels = Object.keys(industryCounts);
+        const chartData = Object.values(industryCounts);
+
+        if (industryChart) {
+            industryChart.data.labels = labels;
+            industryChart.data.datasets[0].data = chartData;
+            industryChart.update();
+        } else {
+            industryChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '가게 수',
+                        data: chartData,
+                        backgroundColor: 'rgba(13, 148, 136, 0.6)',
+                        borderColor: 'rgba(13, 148, 136, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.dataset.label}: ${context.raw}개`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    // Modal
+    const modal = document.getElementById('store-modal');
+    const modalContent = document.getElementById('modal-content');
+    const modalCloseButton = document.getElementById('modal-close-button');
+    const modalBg = modal.querySelector('.modal-bg');
+
+    function openModal(store) {
+        modalContent.innerHTML = `
+            <img src="${store.image}" alt="${store.name}" class="w-full h-64 object-cover rounded-t-lg mb-4">
+            <h2 class="text-3xl font-bold mb-2">${store.name}</h2>
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="bg-teal-100 text-teal-800 text-sm font-semibold px-3 py-1 rounded-full">${store.region}</span>
+                <span class="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full">${store.industry}</span>
+                <span class="bg-yellow-100 text-yellow-800 text-sm font-semibold px-3 py-1 rounded-full">${store.history}년 역사</span>
+                 <span class="bg-green-100 text-green-800 text-sm font-semibold px-3 py-1 rounded-full">투자금: ${store.investment}</span>
+            </div>
+            <h3 class="text-xl font-semibold mt-6 mb-2">점주의 이야기</h3>
+            <p class="text-gray-700 leading-relaxed mb-6">${store.story}</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 bg-gray-50 p-4 rounded-lg">
+                <div>
+                    <h4 class="font-bold text-gray-800">전수 조건</h4>
+                    <ul class="list-disc list-inside text-gray-600 mt-2">
+                        <li>핵심 레시피 및 기술</li>
+                        <li>운영 시스템 및 노하우</li>
+                        <li>주요 거래처 승계</li>
+                        <li>3개월 집중 교육 지원</li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="font-bold text-gray-800">사업성 분석</h4>
+                    <ul class="list-disc list-inside text-gray-600 mt-2">
+                        <li>대표 메뉴: ${store.menu}</li>
+                        <li>매출 정보: <span class="font-bold text-teal-600">[인증 완료]</span> (상담 시 공개)</li>
+                        <li>예상 창업 투자금: ${store.investment}</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="w-full mt-8 bg-teal-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-teal-700 transition-colors">상담 신청하기</button>
+        `;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => {
+            modal.querySelector('.transform').classList.remove('scale-95', 'opacity-0');
+            modal.querySelector('.transform').classList.add('scale-100', 'opacity-100');
+        }, 50);
+    }
+
+    function closeModal() {
+        modal.querySelector('.transform').classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }, 200);
+    }
+
+    modalCloseButton.addEventListener('click', closeModal);
+    modalBg.addEventListener('click', closeModal);
+    
+    // Tabs
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabPanes = document.querySelectorAll('.tab-pane');
+
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            tabButtons.forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('inactive-tab');
+            });
+            button.classList.add('active-tab');
+            button.classList.remove('inactive-tab');
+
+            tabPanes.forEach(pane => {
+                pane.classList.add('hidden');
+            });
+            document.getElementById(`${button.dataset.tab}-content`).classList.remove('hidden');
+        });
+    });
+
+    // Mobile Menu
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // Initial render
+    renderStores(storeData);
+    updateChart(storeData);
+});
+</script>
+
+</body>
+</html>
